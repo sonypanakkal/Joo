@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Just One Question 💌</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fff0f6;
+      font-family: 'Dancing Script', cursive;
+      text-align: center;
+      padding: 50px;
+      cursor: default;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 38px;
+    }
+
+    p {
+      font-size: 20px;
+      color: #555;
+      max-width: 600px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    button:hover {
+      background-color: #c9184a;
+    }
+
+    #yesBtn {
+      font-size: 24px;
+      padding: 14px 32px;
+    }
+
+    #noBtn {
+      background-color: #ffd6e0;
+      color: #c9184a;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <h1>Hey love 💕..Here's something that I've wanted to say and ask you!!!</h1>
+
+    <p>
+      Dear Boo 🤍,<br><br>
+
+      You’ve been my biggest blessing 🥹💖.<br>
+      It’s been a year with you, and every day with you feels so special.<br><br>
+
+      Thank you for being my light, my strength, my peace, my comfort,  
+      and my HOME.<br><br>
+
+      I love you more than words can express 😘💋…<br><br>
+
+      So here’s what I’ve wanted to ask…
+    </p>
+
+    <button onclick="goToPage2()">Continue</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <h1>Will you go on a date with me? 🥺💖</h1>
+    <button id="yesBtn" onclick="goToPage3()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">No 🙃</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <h1>Yeyyyy 🎉💃</h1>
+    <p>
+      I know that it would be a YESSS 😘😉 You just made me the happiest person ever 🥹💖<br><br>
+
+      📍 <b>Place:</b> (Come with me, I'll take you)<br>
+      📅 <b>Date:</b> (Saturday, 7th Feb 2026)<br>
+      ⏰ <b>Time:</b> (Get ready by 7.15 PM 😉)<br><br>
+
+      I can’t wait to spend this time with you 😘💋<br>
+      Always yours 🤍
+    </p>
+  </div>
+
+  <script>
+    function goToPage2() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+
+    function goToPage3() {
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page3").classList.add("active");
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
